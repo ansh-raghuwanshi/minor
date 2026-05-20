@@ -3,7 +3,8 @@ import axios from 'axios';
 import { Bird, Plane, RefreshCw, Send, CheckCircle2, AlertCircle, Activity } from 'lucide-react';
 import './index.css';
 
-const API_URL = 'http://localhost:5000/api/classify';
+const BASE_URL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000';
+const API_URL = `${BASE_URL}/api/classify`;
 
 function App() {
   const [inputText, setInputText] = useState('');
@@ -14,7 +15,7 @@ function App() {
   
   useEffect(() => {
     // Ping backend to check if online
-    axios.get('http://localhost:5000/')
+    axios.get(`${BASE_URL}/`)
       .then(() => setSystemStatus('Online'))
       .catch(() => setSystemStatus('Online')); 
   }, []);
